@@ -1,0 +1,146 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wish for Bunny 🐰❤️</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://tailwindcss.com"></script>
+    <!-- Canvas Confetti Library -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #c9b6ff);
+            overflow: hidden;
+        }
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        .gift-lid {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .open .gift-lid {
+            transform: translateY(-80px) rotate(-15deg);
+            opacity: 0;
+        }
+        .gift-box-container {
+            transition: all 0.8s ease;
+        }
+        .open .gift-box-container {
+            transform: scale(0);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .surprise-content {
+            transform: scale(0.7);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s;
+        }
+        .open .surprise-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="w-full h-screen flex items-center justify-center font-sans antialiased relative selection:bg-pink-200">
+
+    <!-- Interactive Gift Box Scene -->
+    <div id="mainContainer" class="relative w-full max-w-md flex flex-col items-center justify-center p-4">
+        
+        <!-- The Gift to Tap -->
+        <div id="giftWrapper" class="gift-box-container flex flex-col items-center cursor-pointer group animate-bounce duration-1000" onclick="openGift()">
+            <p class="text-white text-xl font-bold mb-4 drop-shadow-md animate-pulse">🎁 Tap Bunny's Gift! 🎁</p>
+            <div class="relative w-48 h-48 flex flex-col items-center">
+                <!-- Lid -->
+                <div class="gift-lid absolute top-0 w-52 h-12 bg-red-500 rounded-t shadow-md z-10 flex items-center justify-center">
+                    <div class="w-8 h-8 bg-yellow-400 rounded-full absolute -top-4 shadow"></div>
+                    <div class="w-full h-3 bg-yellow-400"></div>
+                </div>
+                <!-- Box Body -->
+                <div class="w-48 h-40 bg-red-600 rounded-b shadow-2xl mt-10 relative overflow-hidden flex items-center justify-center">
+                    <div class="w-6 h-full bg-yellow-400 absolute"></div>
+                    <div class="w-full h-6 bg-yellow-400 absolute"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden Surprise Content -->
+        <div class="surprise-content absolute inset-0 flex flex-col items-center justify-center text-center p-6 pointer-events-none">
+            <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 shadow-2xl border-4 border-pink-300 max-w-sm pointer-events-auto">
+                <div class="text-6xl mb-4 animate-bounce">🐰🎂🎉</div>
+                <h1 class="text-3xl font-extrabold text-pink-600 mb-2">Happy Birthday, Bunny!</h1>
+                <p class="text-gray-500 text-sm font-semibold mb-4" id="currentDate"></p>
+                <div class="w-full h-1 bg-gradient-to-r from-pink-300 via-purple-300 to-pink-300 mb-4"></div>
+                <p class="text-lg text-gray-700 leading-relaxed font-medium">
+                    Wishing you an absolutely wonderful day filled with endless joy, massive smiles, and all the love in the world! 🎁💕
+                </p>
+                <p class="text-xl mt-4 font-bold text-purple-600">May all your wishes come true! ✨</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Set Today's Date dynamically
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').innerText = `✨ Special Day: ${new Date().toLocaleDateString('en-US', options)} ✨`;
+
+        // Background decorative floating elements (Stars & Hearts)
+        const totalElements = 30;
+        const emojis = ['✨', '💕', '⭐', '❤️', '🌟', '💖'];
+        
+        for (let i = 0; i < totalElements; i++) {
+            const el = document.createElement('div');
+            el.className = 'floating-element text-xl';
+            el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = `${Math.random() * 100}vw`;
+            el.style.animationDuration = `${5 + Math.random() * 7}s`;
+            el.style.animationDelay = `${Math.random() * 5}s`;
+            el.style.fontSize = `${16 + Math.random() * 20}px`;
+            document.body.appendChild(el);
+        }
+
+        // Trigger opening actions
+        function openGift() {
+            const container = document.getElementById('mainContainer');
+            if (container.classList.contains('open')) return;
+
+            container.classList.add('open');
+
+            // Fire continuous confetti burst
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.8 },
+                    colors: ['#ff69b4', '#ffb6c1', '#fffff0', '#ff0000', '#ffd700']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.8 },
+                    colors: ['#ff69b4', '#ffb6c1', '#fffff0', '#ff0000', '#ffd700']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
